@@ -1,7 +1,6 @@
 from pathlib import Path
 
 def read_faq(path):
-    """Turn the FAQ file into a list of sections."""
     sections = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):

@@ -6,7 +6,6 @@ train = [
 ]
 
 def predict(item):
-    """Copy the label of the closest training example."""
     nearest = min(train, key=lambda example: math.dist(example[0], item))
     return nearest[1]
 
