@@ -14,9 +14,15 @@
     <input id="question" name="question" value="{{ question }}" autofocus>
     <button type="submit">Ask</button>
   </form>
-  {% if question %}
-  <section class="reply">
-    <p>You asked: {{ question }}</p>
+  {% if result %}
+  <section class="reply {{ 'ok' if result.status == 'ok' else result.status }}">
+    <p>{{ result.answer }}</p>
+    {% if result.source %}
+    <p class="source">Source: {{ result.source }}</p>
+    {% endif %}
+    {% if result.status == "ok" %}
+    <p class="note">Answer taken only from the approved college FAQ.</p>
+    {% endif %}
   </section>
   {% endif %}
 </main>
